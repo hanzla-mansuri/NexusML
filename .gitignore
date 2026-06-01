@@ -1,6 +1,26 @@
+# Python / Environment files
 __pycache__/
 *.pyc
 venv/
-.claude/
-.streamlit/
+pyvenv.cfg
+
+# Data files
 *.csv
+
+# Streamlit configurations
+.streamlit/
+
+# Ruflo / Claude Swarm orchestration files
+.claude/
+.claude-flow/
+.swarm/
+
+# Local Vector Databases & Runtime Logs
+ruvector.db
+byteBuffer.length)
+
+# Model Context Protocol Local Settings
+.mcp.json
+
+#
+RESTART_GUIDE.md

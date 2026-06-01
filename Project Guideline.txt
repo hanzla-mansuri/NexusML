@@ -1,0 +1,73 @@
+That is a vital detail. Using **Claude Code** (the official command-line interface tool by Anthropic running directly in your VS Code terminal) completely changes how you should approach this.
+
+Because Claude Code has **direct access to your file system**, it can read, create, edit, and organize directories automatically. You do not need to copy and paste code blocks manually. You can simply command it to generate the architecture, and it will build the files right in your workspace.
+
+Here is the updated Phase 1 Plan tailored specifically for a terminal-based CLI workflow, followed by the exact instructions to feed into Claude Code.
+
+---
+
+## 🏗️ Phase 1 Terminal-Ready Folder Structure
+
+When Claude executes your commands, it will automatically generate this clean, production-grade folder layout inside your open VS Code workspace:
+
+```text
+my-ml-workbench/
+├── .claude/               # (Automated architecture tracking)
+├── core/
+│   ├── __init__.py        # Makes 'core' a Python package
+│   ├── importer.py        # Ingestion logic (Files & URLs)
+│   └── eda.py             # Cleaning, encoding, and chart generation
+├── app.py                 # Main Streamlit UI and state management
+├── ARCHITECTURE.md        # Technical architectural design document
+└── PHASE_1_TASKS.md       # Automated task list tracking file
+
+```
+
+---
+
+## 📝 The Execution Prompt for Claude Code
+
+Open your VS Code terminal where Claude Code is active, and paste the following comprehensive system instruction. It leverages Claude's ability to execute file creation commands directly.
+
+```text
+We are building a scalable, low-code Machine Learning Workbench using Streamlit. We are currently working on "Phase 1: Data Ingestion, Interactive Cleaning, and EDA". 
+
+Because we want this codebase to scale flawlessly when we add ML models in Phase 2, we must use a strictly modular architecture instead of putting everything into a single file.
+
+Please execute the following tasks directly in my file workspace:
+
+1. Create a markdown file named `ARCHITECTURE.md` that documents the system layout (app.py calling helper modules inside a core/ folder).
+2. Create a checklist file named `PHASE_1_TASKS.md` to track data upload, imputation options, categorical encoding, and EDA visualizations.
+3. Inside a new folder called `core/`, create `importer.py` with functional code to ingest data safely from local CSV files or public raw CSV URLs (handling basic exceptions).
+4. Inside the `core/` folder, create `eda.py` containing automated cleaning routines (dropping nulls vs mean/mode imputation), categorical data encoding routines, and function definitions that return matplotlib/seaborn plots for class distributions and numerical correlation heatmaps.
+5. Create a root-level `app.py` script containing the primary Streamlit application interface. Utilize a multi-column or multi-tab workspace. Put data/cleaning configurations in the sidebar, and render data health metrics (row/column counts, missing tallies), raw dataframes, and the EDA plot suite in the main viewport.
+
+Once you have created all directories and files, output a project tree overview and tell me exactly what terminal command to run to launch the Streamlit app.
+
+```
+
+---
+
+## 💡 Pro-Tips for Running Phase 1 in VS Code
+
+Once Claude Code finishes creating your files, follow these steps in your terminal to view your work:
+
+1. **Install Dependencies:** Make sure your environment has the necessary libraries installed. Run:
+```bash
+pip install streamlit pandas numpy scikit-learn matplotlib seaborn
+
+```
+
+
+2. **Launch the App:** Run the application locally using:
+
+```bash
+   streamlit run app.py
+
+```
+
+3. **Verify the UI:** A browser window will open automatically. Test it first using the default dataset configuration Claude provides, and then try uploading your own `.csv` file to watch the automated cleaning and data health indicators dynamically update!
+
+```
+
+```
